@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef"><title>People · Community Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page-kind="people" data-default-role="people">
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/index.html"><span class="brand-mark"><i></i><i></i><i></i></span>Community Support</a>
+      <span class="top-status"><i></i><span id="statusText">People · Ready to send</span></span>
+      <div class="top-actions">
+        <a class="demo-chip" href="/index.html">Switch role</a>
+        <button class="notification-button" id="notificationButton" type="button" aria-label="Notifications, 0 unread" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notificationCount" hidden>0</span></button>
+      </div>
+      <section class="notification-panel" id="notificationPanel" aria-label="Notifications" hidden><div class="notification-panel-heading"><b>Notifications</b><button id="closeNotifications" type="button" aria-label="Close notifications">×</button></div><ol id="notificationList" class="notification-list"></ol><p id="notificationEmpty" class="notification-empty">New updates will appear here.</p></section>
+    </header>
+    <section class="content" id="appContent" aria-live="polite">
+      <section class="workspace" id="workspace">
+        <div class="workspace-heading workspace-heading-switch workspace-heading-people">
+          <p class="eyebrow" id="workspaceEyebrow">PEOPLE WORKSPACE</p>
+          <div class="mode-switch" id="peopleModeSwitch" role="tablist" aria-label="Workspace mode">
+            <button class="mode-tab is-active" id="tabPeopleChat" type="button" role="tab" aria-selected="true" data-mode="chat">Chat</button>
+            <button class="mode-tab" id="tabPeopleCall" type="button" role="tab" aria-selected="false" data-mode="call">Call</button>
+          </div>
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="chat-layout" id="chatLayout">
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="composer-wrap">
+            <div class="composer-identity guest" id="composerIdentity">
+              <span id="composerIdentityText">Ready to dispatch · Share your location and what help is needed.</span>
+              <button id="startGuidedPeopleBtn" type="button">✦ Guided intake</button>
+            </div>
+            <div class="picker quick-replies" id="picker" hidden aria-label="Quick answer options">
+              <div class="picker-heading">
+                <span id="pickerTitle">Choose support</span>
+                <div class="picker-heading-actions">
+                  <span class="picker-badge"><i></i> Choose one</span>
+                  <button class="picker-dismiss" id="pickerDismiss" type="button" aria-label="Hide options">×</button>
+                </div>
+              </div>
+              <div class="quick-reply-options" id="pickerOptions"></div>
+            </div>
+            <form class="composer" id="requestForm">
+              <div class="location-row">
+                <label>Request location</label>
+                <button class="location-button" id="requestLocationButton" type="button">⌖ Use my location</button>
+                <span id="requestLocationStatus">Type a Wayanad landmark, or use GPS</span>
+                <div class="composer-bar-actions">
+                  <button class="pill-action warn" id="cancelClarifyButton" type="button" hidden>Start new request</button>
+                </div>
+              </div>
+              <input id="requestLocation" placeholder="e.g. meppadi bridge, chooralmala" required>
+              <input id="requestLat" type="hidden"><input id="requestLon" type="hidden">
+              <div class="compose-line"><textarea id="requestMessage" rows="2" placeholder="Describe what help is needed…" required></textarea><button class="mic-button" id="micButton" type="button" aria-label="Voice input"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18.5V23M8 23h8"/></svg></button><button class="send-button" id="sendMessageButton" aria-label="Send request" type="submit">↑</button></div>
+              <div class="composer-hint">Be specific: “We need food supply for 20 people.” — ↵ send, 🎤 speak, or <button class="call-inline-button" id="callButton" type="button">📞 Call the bot</button></div>
+            </form>
+          </div>
+        </div>
+        <section class="people-call-panel" id="callOverlay" hidden aria-label="Voice call with support bot">
+          <div class="call-bg"></div>
+          <div class="call-content">
+            <div class="call-top">
+              <div class="call-avatar"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18.5V23M8 23h8"/></svg></div>
+              <h2 class="call-name">Community Support Voice Bot</h2>
+              <p class="call-timer" id="callTimer">00:00</p>
+              <p class="call-status" id="callStatus">Ready for voice call (English, Tamil, Malayalam, Hindi)</p>
+            </div>
+            <div class="call-pulse-wrap" id="callPulseWrap">
+              <div class="call-pulse-ring"></div>
+              <div class="call-pulse-ring"></div>
+              <div class="call-pulse-core"></div>
+            </div>
+            <div class="call-transcript" id="callTranscript" aria-live="polite"></div>
+            <div class="call-sample-wrap" id="callDemoTools" hidden>
+              <p class="call-sample-label">Speak in mic or tap a quick phrase</p>
+              <div class="call-sample-chips" id="callSampleChips">
+                <button type="button" class="call-sample-chip" data-call-say="Need flood rescue for 8 people near Meppadi bridge">Need flood rescue · 8 people</button>
+                <button type="button" class="call-sample-chip" data-call-say="We need food supply at Kalpetta for 25 people">Food · Kalpetta · 25</button>
+                <button type="button" class="call-sample-chip" data-call-say="Need urgent hospital ambulance at Sulthan Bathery for 4 people">Hospital · Bathery · 4</button>
+                <button type="button" class="call-sample-chip" data-call-say="தமிழ்: மேப்பாடி அருகில் 6 பேருக்கு உணவு வேண்டும்">தமிழ்</button>
+              </div>
+              <form class="call-demo-input-row" id="callDemoTextForm">
+                <input id="callDemoTextInput" placeholder="Type or speak your reply…" autocomplete="off">
+                <button type="submit">Say</button>
+              </form>
+            </div>
+            <div class="call-start-wrap" id="callStartWrap">
+              <button class="call-start-button" id="callStartBtn" type="button">📞 Start voice call</button>
+            </div>
+            <div class="call-controls" id="callLiveControls" hidden>
+              <button class="call-ctrl" id="callMuteBtn" type="button" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18.5V23M8 23h8"/></svg><span>Mute</span></button>
+              <button class="call-ctrl" id="callSpeakerBtn" type="button" aria-label="Speaker"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Speaker</span></button>
+              <button class="call-end" id="callEndBtn" type="button" aria-label="End call"><svg viewBox="0 0 24 24"><path d="M23 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 3.12 4.18 2 2 0 0 1 5.08 2h3a2 2 0 0 1 2 1.72c.13.81.37 1.6.65 2.37a2 2 0 0 1-.45 2.11L8.91 9.56a16 16 0 0 0 6 6l1.36-1.36a2 2 0 0 1 2.11-.45c.77.28 1.56.52 2.37.65a2 2 0 0 1 1.72 2z" transform="rotate(135 12 12)"/></svg><span>End</span></button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="/demo-engine.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
